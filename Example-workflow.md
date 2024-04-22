@@ -10,7 +10,7 @@ src1 = "test/data/Norse/assets-data.csv"
 src2 = "test/data/Norse/assets-data-alt.csv"
 
 base_tbl = create_tbl(con, src1; name = "base")
-alt_tbl = create_tbl(con, base_tbl, src2; on = ["name"], cols = ["investable"], variant = "alt1")
+alt_tbl = create_tbl(con, base_tbl, src2; on = [:name], cols = [:investable], variant = "alt1")
 
 base_valhalla = select(con, base_tbl, "name LIKE 'Valhalla_%'"; show = true);
 alt_valhalla = select(con, alt_tbl, "name LIKE 'Valhalla_%'"; show = true);
