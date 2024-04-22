@@ -15,8 +15,6 @@ alt_tbl = create_tbl(con, base_tbl, src2; on = ["name"], cols = ["investable"], 
 base_valhalla = select(con, base_tbl, "name LIKE 'Valhalla_%'"; show = true);
 alt_valhalla = select(con, alt_tbl, "name LIKE 'Valhalla_%'"; show = true);
 
-pattern = "sfsfskf"
-
 where_clause = @where_(lifetime in 25:50, name % "Valhalla_%")
 df = set_tbl_col(
     con,
