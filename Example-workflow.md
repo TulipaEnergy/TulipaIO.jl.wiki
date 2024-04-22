@@ -33,3 +33,8 @@ Instead of using `@where_` you can also write the `WHERE` condition as a string.
 ```julia
 where_clause = "(lifetime IN 25 AND 50) AND (name LIKE 'Valhalla_%')"
 ```
+
+**NOTE:** This example uses a temporary table for the whole session (see the line that defines `con`), to save the tables to a file, point to a file like this:
+```julia
+con = DD.DBInterface.connect(DD.DB("test/data/norse.duckdb"))
+```  
